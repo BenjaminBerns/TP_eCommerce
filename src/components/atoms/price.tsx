@@ -5,13 +5,7 @@ type PriceProps = {
 
 export const Price = ({ value, currency = "€" }: PriceProps) => {
   return (
-    <span
-      style={{
-        fontSize: "1.25rem",
-        fontWeight: "700",
-        color: "var(--color-primary)",
-      }}
-    >
+    <span>
       {value.toFixed(2)} {currency}
     </span>
   );

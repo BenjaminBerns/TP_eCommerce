@@ -1,32 +1,27 @@
+import { useCart } from "../../context/CartContext";
+import { useNavigate } from "react-router-dom";
+
 export const Header = () => {
+  const { getTotalItems } = useCart();
+  const navigate = useNavigate();
+
+  const handleCartClick = () => {
+    navigate("/cart");
+  };
+
   return (
-    <header
-      style={{
-        backgroundColor: "rgba(15, 23, 42, 0.8)",
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--color-border)",
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        padding: "var(--spacing-md) 0",
-      }}
-    >
+    <header>
       <div className="container flex items-center justify-between">
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--spacing-sm)" }}>
-          <h1 style={{ fontSize: "1.5rem", fontWeight: "bold", color: "var(--color-primary)" }}>
-            ShopVerse
+        <div>
+          <h1>
+            Site e-commerce
           </h1>
         </div>
-        <nav>
-          <ul style={{ display: "flex", gap: "var(--spacing-xl)", listStyle: "none" }}>
-            <li><a href="#" style={{ fontWeight: 500 }}>Home</a></li>
-            <li><a href="#" style={{ fontWeight: 500, color: "var(--color-text-muted)" }}>Products</a></li>
-            <li><a href="#" style={{ fontWeight: 500, color: "var(--color-text-muted)" }}>About</a></li>
-          </ul>
-        </nav>
         <div>
            {/* Placeholder for cart/user actions */}
-           <button style={{ backgroundColor: 'transparent', color: 'var(--color-primary)' }}>Cart (0)</button>
+           <button onClick={handleCartClick}>
+             Cart ({getTotalItems()})
+           </button>
         </div>
       </div>
     </header>
